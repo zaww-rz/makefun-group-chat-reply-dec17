@@ -1,4 +1,4 @@
-"""Write the group-chat entry to /output/entry.txt (fallback: output/)."""
+"""Write the group-chat entry to /output/entry.txt (fallback: output/, final)."""
 
 from pathlib import Path
 
