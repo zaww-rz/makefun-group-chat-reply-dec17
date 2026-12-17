@@ -1,0 +1,22 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Run entry writer and assert output
+        run: |
+          python main.py
+          python -c "from pathlib import Path; p = Path('/output/entry.txt'); p = p if p.exists() else Path('output/entry.txt'); data = p.read_text(encoding='utf-8'); assert data.endswith('\n') and not data.endswith('\n\n'); entry = data.strip(); assert 1 <= len(entry) <= 280; assert len(entry.split()) <= 25; print(entry)"
